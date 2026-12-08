@@ -15,6 +15,8 @@ interface Appointment {
   appointmentId: string;
   date: string;
   hour: string;
+  googleMeetLink: string | null;
+  googleCalendarStatus: string | null;
 }
 
 function MainPage(){
@@ -200,22 +202,34 @@ function isToday(date: string): boolean {
                   </span>
                 </td>
 
-                 <td className={styles['section-action']}>
-                    <button
-                      type="button"
-                      className={styles['btn-section-start']}      
-                      disabled={!isToday(appointment.date)}     
-                    >
-                      Iniciar Sessão
-                    </button>
-                  </td>
+                 <td className={styles["section-action"]}>
+                  <button
+                    type="button"
+                    className={styles["btn-section-start"]}
+                    disabled={
+                      !isToday(appointment.date) ||
+                      !appointment.googleMeetLink
+                    }
+                    onClick={() => {
+                      if (appointment.googleMeetLink) {
+                        window.open(
+                          appointment.googleMeetLink,
+                          "_blank",
+                          "noopener,noreferrer"
+                        );
+                      }
+                    }}
+                  >
+                    Iniciar Sessão
+                  </button>
+                </td>
 
                   <td className={styles['section-action']}>
                     <button
                       type="button"
                       className={styles["btn-section-start"]}
                       disabled={!isToday(appointment.date)}
-                     onClick={() => handleDeleteAppointment(appointment.appointmentId)}
+                      onClick={() => handleDeleteAppointment(appointment.appointmentId)}
                     >
                       Finalizei!
                     </button>

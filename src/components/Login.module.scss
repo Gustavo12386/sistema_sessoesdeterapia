@@ -21,7 +21,7 @@ $font-secondary: 'Quicksand', sans-serif;
 }
 
 .logintheader{
-  transform: translateX(70vh);
+  transform: translateX(70px);
 }
 
 .loginform{
@@ -114,12 +114,15 @@ $font-secondary: 'Quicksand', sans-serif;
 }
 
 @media screen and (min-width: 744px) and (max-width: 1440px) { 
-.login{
- transform: translateX(35vh);  
-}
-.loginform input{
-  width: 80%;
-}
+  .login{
+  transform: translateX(52vh);  
+  }
+  .loginform input{
+    width: 60%;
+  }
+  .loginheader{
+    transform: translateX(-90px);
+  }
 }  
 
 @media screen and (max-width: 730px) {
@@ -132,6 +135,6 @@ $font-secondary: 'Quicksand', sans-serif;
     }
     
     .loginheader{
-      margin-left: -140px;
+      margin-left: -50px;
     }
 }  

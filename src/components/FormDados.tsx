@@ -280,10 +280,7 @@ const handleSubmit = async (e) => {
          ))}
         </fieldset>
      </main>
-  <form
-  className={styles.consultform}
-  onSubmit={handleSubmit}
->
+  <form className={styles.consultform} onSubmit={handleSubmit}>
   <input
     type="hidden"
     name="especialityId"

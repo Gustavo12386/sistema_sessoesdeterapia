@@ -103,8 +103,7 @@ a {
   }
 
   &__table {
-    width: 100vh;
-    
+    width: 700px;    
     border-collapse: collapse;
     table-layout: fixed;
     position: relative;
@@ -204,6 +203,9 @@ a {
 @media screen and (min-width: 744px) and (max-width: 1440px) { 
     .title{
        transform: translateX(2vh);  
+       h1{
+        font-size: 28px;
+       }
     }
     .panel {
       &__header {        
@@ -216,11 +218,9 @@ a {
       }  
 
       &__table {
-        width: 60vh;        
-        border-collapse: collapse;
-        table-layout: fixed;
-        position: relative;
-        right: 15vh;   
+        min-width: 598px;
+        width: 600px;        
+        transform: translateX(15vh); 
 
       }
     }
@@ -229,7 +229,7 @@ a {
 
 @media screen and (max-width: 730px) {
     .title{
-       transform: translateX(3vh);  
+       transform: translateX(14vh);  
     }
 
     .panel {
@@ -245,7 +245,7 @@ a {
       }  
 
       &__table {
-        width: 44vh;        
+        width: 320px;        
         border-collapse: collapse;
         table-layout: fixed;
         position: relative;
