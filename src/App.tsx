@@ -7,6 +7,9 @@ import logo from './assets/logo Clinica DM.png'
 import FormDados from './components/FormDados.tsx'
 import FormPagamento from './components/FormPagamento.tsx'
 import NewPassword from './components/NewPassword.tsx'
+import MensagemPendente from './components/subcomponents/MensagemPendente.tsx'
+import MensagemSucesso from './components/subcomponents/MensagemSucesso.tsx'
+import MensagemFalha from './components/subcomponents/MensagemFalha.tsx'
 
 function App() {  
 
@@ -23,6 +26,9 @@ function App() {
        <Route path='/recoverypassword' element={<Recovery/>}/>
        <Route path='/newpassword' element={<NewPassword/>}/>
        <Route path='/painel' element={<Main/>} />
+       <Route path='/pagamento/erro' element={<MensagemFalha/>}/>
+       <Route path='/pagamento/pendente' element={<MensagemPendente/>}/>
+       <Route path='/pagamento/sucesso' element={<MensagemSucesso/>}/>
      </Routes>
     </Router>  
    

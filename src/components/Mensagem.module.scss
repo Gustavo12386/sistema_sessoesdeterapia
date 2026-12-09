@@ -1,0 +1,40 @@
+$main-font: 'Marcellus', serif;
+$font-secondary: 'Quicksand', sans-serif;
+$color-field: #ffffff;
+$color-title: #d77b5e;
+$color-text: #171412;
+$button-color: #401b0e;
+
+.consult{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;  
+  margin-left: 16vw;
+}
+
+.consulttitle{
+  font-family: $main-font;
+  font-weight: 400;
+  font-size: clamp(25px, 4.2vw, 35px);
+  margin-bottom: 42px;
+  margin-top: 60px;
+  text-align: center;
+  color: $color-title;
+  width: 85%;
+}
+
+@media screen and (min-width: 744px) and (max-width: 1440px) {
+    .consulttitle{
+      width: 100%;
+    }
+    .consult{   
+      margin-left: 6vw;
+    }
+}    
+
+@media screen and (max-width: 730px) {
+    .consulttitle{
+      font-size: 22px;
+    }    
+}
