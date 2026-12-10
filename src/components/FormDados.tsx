@@ -2,6 +2,7 @@ import styles from './FormDados.module.scss'
 import { useState, type ChangeEvent } from "react";
 import especialidades from "../services/especialidades.json";
 import FormPagamento from './FormPagamento';
+import {Link} from 'react-router-dom';
 
 const API_URL = "http://localhost:8080";
 
@@ -475,10 +476,14 @@ const handleSubmit = async (e) => {
     >
       {loading ? "Avançando..." : "Avançar"}
     </button>
+     <Link to="https://docs.google.com/forms/d/e/1FAIpQLScRdYtBDKymb-4OO4doRrn10hwuata-tjJhFxtFrP1lPHx7BQ/viewform?usp=publish-editor"
+        id="btn-dificulty" className={styles['btn-dificulty']} type='button'>
+          Estou com dificuldades para realizar o cadastro
+     </Link>  
   </div>
 
 </form>
-       {formpayment && informationId && (
+   {formpayment && informationId && (
       <FormPagamento
         informationId={informationId}       
       />

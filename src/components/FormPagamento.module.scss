@@ -164,9 +164,7 @@ $font-secondary: 'Quicksand', sans-serif;
   right: 50vh;   
 }
 
-.btn-payment,
-.btn-dificulty
-{
+.btn-payment, .btn-dificulty{
   min-height: 19px;
   padding: 5px 12px;
   border: none;
@@ -202,7 +200,13 @@ $font-secondary: 'Quicksand', sans-serif;
 .btn-dificulty {
   background-color: $color-button-secondary;
   margin-left: 20px;
-
+  text-decoration: none;  
+  display: inline-flex; 
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: normal; 
+  
   &:hover {
     background-color: darken($color-button-secondary, 8%);
   }
@@ -257,7 +261,7 @@ h3 {
 
 .btn-coupon{
   width: 10%;
-  margin-top: 5px;
+  margin-top: 20px;
   padding: 5px 12px;
   border: none;
   border-radius: 5px;
@@ -311,7 +315,7 @@ h3 {
     transform: translateX(-42vh);
   }
    .titlepage{
-    transform: translateX(-66vh);
+    transform: translateX(-72vh);
     font-size: 25px;
   }
   .btn-coupon{
@@ -323,11 +327,14 @@ h3 {
     right: 3vh;
     width: 80%;
   }
-  .btn-dificulty{
-    margin-top: 10px;
+   .btn-dificulty {
     position: relative;
-    right: 10vh;
-    font-size: 12px;
+    top: -15px;
+    right: 70px; 
+    left: auto;
+    font-size: 12px; 
+    width: 88%;
+    box-sizing: border-box; 
   }
   .btn-payment{
     position: relative;
