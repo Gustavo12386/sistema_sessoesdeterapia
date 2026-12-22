@@ -169,19 +169,19 @@ function isToday(date: string): boolean {
           Sair da página
         </button>
      </header>  
-      <div className={styles.title}>
+
+       <div className={styles['sections']}>
+            
+      {appointments.some(
+        (appointment) => appointment.status === "PENDENTE" ) ? (
+        <>
+        <div className={styles.title}>
         <h1>
            Olá, {patient?.name || "Paciente"}, seja bem-vindo ao
            <span> painel das sessões</span>
         </h1>
       </div>
-
-       <div className={styles.sections}>
-
-      <h2>Sessões a Realizar</h2>     
-      
-      {appointments.some(
-        (appointment) => appointment.status === "PENDENTE" ) ? (
+        <h2>Sessões a Realizar</h2>   
          <div className={styles['section__table-container']}>        
         <table className={styles['sections__table']}>
           <thead>
@@ -253,9 +253,38 @@ function isToday(date: string): boolean {
           </tbody>
         </table>
       </div>
+      </>
       ) : (
-        <div className={styles["section__no-appointments"]}>
-          <p>Não há sessões a realizar.</p>
+        <div className={styles["appointments-renew"]}>
+          <h1 className={styles["appointments-renew__title"]}>
+            Parabéns não há mais sessões pendentes! Você deseja realizar mais sessões?
+          </h1>
+          <div className={styles["appointments-renew__btn"]}>
+            <button 
+              className={styles["btn-yes"]}
+              type="button"
+              onClick={() => navigate("/renew-confirmation")}
+            >
+              Sim
+            </button>
+            <button 
+              className={styles["btn-no"]}
+              type="button"             
+            >
+              Não
+            </button>
+          </div>  
+          <div className={styles["appointments-textarea"]}>
+            <h1 className={styles["appointments-renew__title"]}>Não quer continuar? Conte-nos o motivo!</h1>  
+            <textarea placeholder='Digite aqui...'></textarea>
+            <button 
+              className={styles["btn-confirm"]}
+              type="button"              
+            >
+              Enviar Resposta
+            </button>
+          </div>  
+          
         </div>
       )}
     </div>
