@@ -15,13 +15,14 @@ interface Appointment {
   appointmentId: string;
   date: string;
   hour: string;
+  status: "PENDENTE" | "FINALIZADA";
   googleMeetLink: string | null;
   googleCalendarStatus: string | null;
 }
 
 function MainPage(){
   const [patient, setPatient] = useState<Patient | null>(null);
-  const [appointments, setAppointments] = useState<Appointment[]>([]);
+  const [appointments, setAppointments] = useState<Appointment[]>([]); 
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -99,10 +100,10 @@ function handleLogout() {
   navigate("/login", { replace: true });
 }
 
-async function handleDeleteAppointment(appointmentId: string) {
+async function handleFinishAppointment(appointmentId: string) {
 
   const confirmed = window.confirm(
-    "Deseja realmente excluir esta sessão?"
+    "Deseja realmente finalizar esta sessão?"
   );
 
   if (!confirmed) return;
@@ -116,9 +117,9 @@ async function handleDeleteAppointment(appointmentId: string) {
 
   try {
     const response = await fetch(
-      `http://localhost:8080/patient/appointments/${appointmentId}`,
+      `http://localhost:8080/patient/appointments/${appointmentId}/finish`,
       {
-        method: "DELETE",
+        method: "PATCH",
         headers: {
           Authorization: `Bearer ${token}`
         }
@@ -126,20 +127,23 @@ async function handleDeleteAppointment(appointmentId: string) {
     );
 
     if (!response.ok) {
-      throw new Error("Não foi possível excluir a sessão.");
+      throw new Error("Não foi possível finalizar a sessão.");
     }
 
-    // Remove a sessão da lista exibida
+    // Atualiza o status sem precisar recarregar a página
     setAppointments((previous) =>
-      previous.filter(
-        (appointment) => appointment.appointmentId !== appointmentId
+      previous.map((appointment) =>
+        appointment.appointmentId === appointmentId
+          ? { ...appointment, status: "FINALIZADA" }
+          : appointment
       )
     );
-
   } catch (error) {
-    console.error("Erro ao excluir sessão:", error);
-    alert("Não foi possível excluir a sessão.");
+    console.error(error);
+    alert("Erro ao finalizar a sessão.");
   }
+
+
 }
 
 function isToday(date: string): boolean {
@@ -174,9 +178,11 @@ function isToday(date: string): boolean {
 
        <div className={styles.sections}>
 
-      <h2>Sessões a Realizar</h2>
-
-      <div className={styles['section__table-container']}>
+      <h2>Sessões a Realizar</h2>     
+      
+      {appointments.some(
+        (appointment) => appointment.status === "PENDENTE" ) ? (
+         <div className={styles['section__table-container']}>        
         <table className={styles['sections__table']}>
           <thead>
             <tr>
@@ -185,9 +191,8 @@ function isToday(date: string): boolean {
               <th>Você finalizou a sessão?</th>
             </tr>
           </thead>
-
-          <tbody>
-            {appointments.map((appointment) => (
+          <tbody>           
+            {appointments.map((appointment) => (              
               <tr key={appointment.appointmentId}>
 
                 <td className={styles["section-date"]}>
@@ -225,23 +230,34 @@ function isToday(date: string): boolean {
                 </td>
 
                   <td className={styles['section-action']}>
-                    <button
-                      type="button"
-                      className={styles["btn-section-start"]}
-                      disabled={!isToday(appointment.date)}
-                      onClick={() => handleDeleteAppointment(appointment.appointmentId)}
-                    >
-                      Finalizei!
-                    </button>
+                    {appointment.status === "PENDENTE" ? (
+                      <button
+                        type="button"                       
+                        className={styles["btn-section-start"]}
+                        onClick={() =>
+                          handleFinishAppointment(appointment.appointmentId)
+                        }
+                      >
+                        Finalizei!
+                      </button>
+                    ) : (
+                      <span className={styles["section-finished"]}>
+                        Sessão finalizada
+                      </span>
+                    )}
+                   
                   </td>
-
               </tr>
             ))}
          
           </tbody>
         </table>
       </div>
-
+      ) : (
+        <div className={styles["section__no-appointments"]}>
+          <p>Não há sessões a realizar.</p>
+        </div>
+      )}
     </div>
     </section>
   )

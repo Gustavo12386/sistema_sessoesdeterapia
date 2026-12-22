@@ -54,6 +54,11 @@ a {
   }
 }
 
+.section-finished{
+  font-size: 20px;
+  font-family: $font-secondary;
+}
+
 .btn-quit {
   display: inline-flex;
   align-items: center;
@@ -269,6 +274,11 @@ a {
       span {        
         font-size: 11px;        
       }
+    }
+
+    .section-finished{
+      font-size: 12px;
+      font-family: $font-secondary;
     }
 
 }  

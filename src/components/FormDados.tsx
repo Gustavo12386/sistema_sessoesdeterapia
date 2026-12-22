@@ -241,7 +241,7 @@ const handleSubmit = async (e) => {
           <h1 className={styles.title}>Faça seu cadastro e pagamento para dar início</h1> 
           <span className={styles.spantitle}> a realização das sessões da Terapia</span>
         </div>             
-         <h2>Selecione o profissional para agendar as sessões</h2>
+         <h2>Confirme o profissional para realizar o agendamento das sessões</h2>
        </header>       
           <fieldset className={styles.especialities}>
              <legend className={styles['sr-only']}>Selecione a especialidade</legend>
