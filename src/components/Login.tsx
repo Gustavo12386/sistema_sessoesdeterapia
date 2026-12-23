@@ -2,7 +2,7 @@ import { useState } from 'react';
 import styles from './Login.module.scss';
 import { Link, useNavigate } from 'react-router-dom';
 
-interface LoginResponse {
+interface LoginResponse {  
   accessToken: string;
   tokenType: string;
   expiresIn: number;
@@ -67,7 +67,7 @@ function Login(){
       );
 
       // Redireciona para o painel
-      navigate("/painel", { replace: true });
+      navigate(`/painel`, { replace: true });
 
     } catch (err) {
       setError(

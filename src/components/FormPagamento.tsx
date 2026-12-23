@@ -77,7 +77,7 @@ function FormPagamento({
     const fetchPatientName = async () => {
     try {
       const response = await fetch(
-        `${API_URL}/patient/first-consultation/${informationId}/name`
+        `${API_URL}/patient/sessions/${informationId}/name`
       );
 
       if (!response.ok) {

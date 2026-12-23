@@ -23,6 +23,10 @@ interface Appointment {
 function MainPage(){
   const [patient, setPatient] = useState<Patient | null>(null);
   const [appointments, setAppointments] = useState<Appointment[]>([]); 
+  const [answerfinish, setAnswerfinish] = useState(true);
+  const [newsessions, setNewsessions] = useState(false);
+  const [error, setError] = useState("");
+  const [id, setId] = useState("");
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -53,6 +57,9 @@ function MainPage(){
       const data: Patient = await response.json();
 
       setPatient(data);
+      setId(data.id);
+
+      console.log("ID do paciente:", data.id);
 
     } catch {
       navigate("/login");
@@ -90,7 +97,93 @@ function MainPage(){
 loadAppointments()
 }, [navigate]);
 
+const answershow = () => {
+  if(answerfinish){
+    setAnswerfinish(false)
+  } else{
+    setAnswerfinish(true)
+  }
+}
 
+const newsessionshow = () => {
+  if(answerfinish){
+    setNewsessions(false)
+  } else{
+    setNewsessions(true)
+  }
+}
+
+const handleSubmitfinish = async (e) => {
+  e.preventDefault();
+  const formData = new FormData(e.currentTarget);
+
+  const payload = {
+    patientId: formData.get("patientId"),
+    answer: formData.get("answer"),   
+
+  };
+
+    const token = localStorage.getItem("token");
+
+  if (!token) {
+    navigate("/login");
+    return;
+  }
+
+  try {
+    
+    console.log("Dados enviados:", payload);
+
+    const response = await fetch(
+      `http://localhost:8080/answer/save`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify(payload)
+      }
+    );
+
+    const responseText = await response.text();
+
+    let result;
+
+    try {
+      result = responseText
+        ? JSON.parse(responseText)
+        : {};
+    } catch {
+      result = {
+        message: responseText
+      };
+    }
+
+    if (!response.ok) {
+      throw new Error(
+        result.message || "Não foi possível enviar a mensagem."
+      );
+    }
+
+    console.log("Mensagem enviada:", result);
+
+    alert("Resposta enviada com sucesso!");
+
+    setAnswerfinish(true);
+
+  } catch (error) {
+    setError(
+      error instanceof Error
+        ? error.message
+        : "Erro no envio."
+    );
+
+    console.error("Erro no envio:", error);
+
+  } 
+};
 
 function handleLogout() {
   // Remove o token JWT
@@ -263,30 +356,56 @@ function isToday(date: string): boolean {
             <button 
               className={styles["btn-yes"]}
               type="button"
-              onClick={() => navigate("/renew-confirmation")}
+              onClick={newsessionshow}
             >
               Sim
             </button>
             <button 
               className={styles["btn-no"]}
-              type="button"             
+              type="button"     
+              onClick={answershow}        
             >
               Não
             </button>
           </div>  
-          <div className={styles["appointments-textarea"]}>
-            <h1 className={styles["appointments-renew__title"]}>Não quer continuar? Conte-nos o motivo!</h1>  
-            <textarea placeholder='Digite aqui...'></textarea>
-            <button 
+        {!answerfinish && (  
+          <form
+            className={styles["appointments-textarea"]}
+            onSubmit={handleSubmitfinish}
+          >
+            <h1 className={styles["appointments-renew__title"]}>
+              Não quer continuar? Conte-nos o motivo!
+            </h1>           
+
+            <textarea
+              name="answer"
+              placeholder="Digite aqui..."
+              required
+            />
+
+            <input
+              type="hidden"
+              name="patientId"
+              value={id}
+            />
+
+            <button
               className={styles["btn-confirm"]}
-              type="button"              
+              type="submit"
             >
               Enviar Resposta
             </button>
-          </div>  
-          
+          </form>
+        )}
+        
         </div>
       )}
+       {error && (
+          <p role="alert" className={styles.error}>
+            {error}
+          </p>
+        )}
+
     </div>
     </section>
   )
