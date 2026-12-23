@@ -8,6 +8,7 @@ interface Patient {
   email: string;
   phone: string;
   date_birth: string;
+  especialityId: string;
   especiality_name: string;
 }
 
@@ -24,9 +25,11 @@ function MainPage(){
   const [patient, setPatient] = useState<Patient | null>(null);
   const [appointments, setAppointments] = useState<Appointment[]>([]); 
   const [answerfinish, setAnswerfinish] = useState(true);
-  const [newsessions, setNewsessions] = useState(false);
+  const [newsessions, setNewsessions] = useState(true);
   const [error, setError] = useState("");
   const [id, setId] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -55,6 +58,12 @@ function MainPage(){
       }
 
       const data: Patient = await response.json();
+      console.log("Paciente retornado pelo backend:", data);
+      console.log("Information ID:", data.id);
+      console.log("Especiality ID:", data.especialityId);
+
+      setPatient(data);
+      setId(data.id);
 
       setPatient(data);
       setId(data.id);
@@ -100,14 +109,16 @@ loadAppointments()
 const answershow = () => {
   if(answerfinish){
     setAnswerfinish(false)
+    setNewsessions(true)
   } else{
     setAnswerfinish(true)
   }
 }
 
 const newsessionshow = () => {
-  if(answerfinish){
+  if(newsessions){
     setNewsessions(false)
+    setAnswerfinish(true)
   } else{
     setNewsessions(true)
   }
@@ -184,6 +195,44 @@ const handleSubmitfinish = async (e) => {
 
   } 
 };
+
+  async function handleSubmitRenew(event: React.FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+
+  if (!patient?.id || !patient?.especialityId) {
+    setMessage("Não foi possível identificar o paciente ou a especialidade.");
+    return;
+  }
+
+  try {
+    setLoading(true);
+
+    const formData = new FormData(event.currentTarget);
+    const email = formData.get("email")?.toString().trim();
+
+    if (!email || email !== patient.email) {
+      throw new Error("O e-mail informado não corresponde ao cadastro.");
+    }
+
+    const params = new URLSearchParams({
+      informationId: patient.id,
+      especialityId: patient.especialityId
+    });
+
+    navigate(`/renew-confirmation?${params.toString()}`);
+
+  } catch (error) {
+    console.error(error);
+
+    setMessage(
+      error instanceof Error
+        ? error.message
+        : "Não foi possível iniciar a renovação."
+    );
+  } finally {
+    setLoading(false);
+  }
+}
 
 function handleLogout() {
   // Remove o token JWT
@@ -368,12 +417,12 @@ function isToday(date: string): boolean {
               Não
             </button>
           </div>  
-        {!answerfinish && (  
+        {!answerfinish  && (  
           <form
             className={styles["appointments-textarea"]}
             onSubmit={handleSubmitfinish}
           >
-            <h1 className={styles["appointments-renew__title"]}>
+            <h1 className={styles["appointments-answer__title"]}>
               Não quer continuar? Conte-nos o motivo!
             </h1>           
 
@@ -381,6 +430,7 @@ function isToday(date: string): boolean {
               name="answer"
               placeholder="Digite aqui..."
               required
+              className={styles.textareaanswer}
             />
 
             <input
@@ -390,14 +440,39 @@ function isToday(date: string): boolean {
             />
 
             <button
-              className={styles["btn-confirm"]}
+              className={styles["btn-confirm-answer"]}
               type="submit"
             >
-              Enviar Resposta
+              {loading ? "Enviando..." : "Enviar Reposta"}
+            </button>
+          </form>
+          
+        )}
+        {!newsessions && (  
+          <form
+            className={styles["appointments-textarea"]}  
+            onSubmit={handleSubmitRenew}          
+          >
+            <h1 className={styles["appointments-renewsessions__title"]}>
+              Para Continuar confirme seu email para a renovação das sessões
+            </h1>           
+
+            <input
+              type="email"
+              name="email"
+              placeholder="Digite seu email"
+              required
+              className={styles.inputemail}
+            />
+            <br></br>
+            <button
+              className={styles["btn-confirm-newsessions"]}
+              type="submit"
+            >
+             {loading ? "Prosseguindo..." : "Prosseguir"}
             </button>
           </form>
         )}
-        
         </div>
       )}
        {error && (
@@ -405,6 +480,7 @@ function isToday(date: string): boolean {
             {error}
           </p>
         )}
+        {message && <p role="status">{message}</p>}
 
     </div>
     </section>

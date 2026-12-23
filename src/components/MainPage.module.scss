@@ -212,12 +212,26 @@ a {
   transform: translateX(-500px);
 }
 
+.appointments-renewsessions__title{
+  width: 1400px;
+  text-align: center;
+  margin-bottom: 20px;
+  transform: translateX(-500px);
+}
+
+.appointments-answer__title{
+  width: 1400px;
+  text-align: center;
+  margin-bottom: 20px;
+  transform: translateX(-500px);
+}
+
 .appointments-renew__btn{
   margin-left: 60px;
   margin-top: 50px;
 }
 
-.btn-yes, .btn-no, .btn-confirm {
+.btn-yes, .btn-no, .btn-confirm-answer, .btn-confirm-newsessions {
   min-width: 58px;
   padding: 6px 30px;
   border: none;
@@ -254,10 +268,20 @@ a {
   }
 }
 
-.btn-confirm {  
+.btn-confirm-answer {  
   background-color: $button-color;
   transform: translateX(-230px);
   margin-top: 10px;
+  text-decoration: none;
+  &:hover {
+    background-color: darken($color-button-secondary, 8%);
+  }
+}
+
+.btn-confirm-newsessions {  
+  background-color: $button-color;
+  transform: translateX(-200px);
+  margin-top: 20px;
   text-decoration: none;
   &:hover {
     background-color: darken($color-button-secondary, 8%);
@@ -273,7 +297,7 @@ a {
   }
 }
 
-textarea {
+.textareaanswer {
     width: 800px;   
     min-height: 200px;
     padding: 7px 11px;
@@ -305,7 +329,41 @@ textarea {
       cursor: not-allowed;
     }
     
-  }
+}
+
+.inputemail{
+    width: 800px;
+    transform: translateX(-200px);
+    margin-top: 20px;
+    min-height: 17px;
+    padding: 7px 11px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background-color: $color-field;
+    color: $color-text;
+    font-family: $font-secondary;
+    font-size: 15px;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &::placeholder {
+      color: #77716e;
+      opacity: 1;
+      font-family: $font-secondary;
+    }
+
+    &:focus {
+      border-color: $color-title;
+      box-shadow: 0 0 0 2px rgba($color-title, 0.12);
+    }
+
+    &:disabled {
+      background-color: #eee7e1;
+      color: #89817b;
+      cursor: not-allowed;
+    }
+}
 
 @media screen and (min-width: 744px) and (max-width: 1440px) { 
     .title{
@@ -332,6 +390,20 @@ textarea {
       }
     }
 
+    .appointments-answer__title{
+      width: 700px;
+      font-size: 24px;     
+      margin-bottom: 20px;      
+      transform: translateX(-180px);
+    }
+
+    .appointments-renewsessions__title{
+       width: 600px;
+       font-size: 24px;     
+       margin-bottom: 20px;      
+       transform: translateX(-140px);
+    }
+
     .appointments-renew__title{
       width: 700px;
       font-size: 24px;     
@@ -343,13 +415,26 @@ textarea {
       margin-top: 50px;
     }
 
-    textarea {
+    .textareaanswer {
      width: 400px;    
      transform: translateX(-20px);    
     }
 
     .btn-confirm {       
      transform: translateX(-40px);    
+    }
+
+    .inputemail{
+     width: 600px;
+     transform: translateX(-140px);   
+    }
+
+    .btn-confirm-newsessions {        
+      transform: translateX(-140px);      
+    }
+
+    .btn-confirm-answer {      
+      transform: translateX(-20px);      
     }
 
 }  
@@ -410,13 +495,40 @@ textarea {
       transform: translateX(10px);
     }
 
-    textarea {
+    .appointments-renewsessions__title{
+      width: 300px;
+      font-size: 24px;     
+      margin-bottom: 20px;      
+      transform: translateX(10px);
+    }
+
+     .appointments-answer__title{
+      width: 300px;
+      font-size: 24px;     
+      margin-bottom: 20px;      
+      transform: translateX(10px);
+    }
+
+    .textareaanswer {
      width: 300px;    
      transform: translateX(0px);    
     }
 
     .btn-confirm {       
      transform: translateX(-20px);    
+    }
+
+    .btn-confirm-answer {      
+      transform: translateX(-2px);      
+    }
+
+    .inputemail{
+     width: 310px;
+     transform: translateX(-10px);   
+    }
+
+    .btn-confirm-newsessions {        
+      transform: translateX(-10px);      
     }
 
 }  

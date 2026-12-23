@@ -311,38 +311,21 @@ h3 {
 }  
 
 @media screen and (max-width: 730px) {
-   .paymentform{
-    transform: translateX(-42vh);
-  }
-   .titlepage{
-    transform: translateX(-72vh);
-    font-size: 25px;
-  }
-  .btn-coupon{
-    width: 40%;     
-  }
-  .textinformation{
-    position: relative;
-    font-size: 12px;
-    right: 3vh;
-    width: 80%;
-  }
-   .btn-dificulty {
+  .paymentform { transform: translateX(-42vh); }
+  .titlepage   { transform: translateX(-72vh); font-size: 25px; }
+  .btn-coupon  { width: 40%; }
+  .textinformation { position: relative; font-size: 12px; right: 3vh; width: 80%; }
+  .btn-dificulty {
     position: relative;
     top: -15px;
-    right: 70px; 
+    right: 70px;
     left: auto;
-    font-size: 12px; 
-    width: 88%;
-    box-sizing: border-box; 
-  }
-  .btn-payment{
-    position: relative;
-    left: 5vh;
     font-size: 12px;
+    width: 88%;
+    box-sizing: border-box;
   }
-   .paymentform input{
-    width: 66%;    
-  }
-  
+  .btn-payment { position: relative; left: 5vh; font-size: 12px; }
+  .paymentform input { width: 66%; }
+  .labelname { margin-left: -40px; }
+  .success { margin-left: -20px; }
 }  

@@ -274,11 +274,6 @@ function FormPagamento({
               {validatingCoupon ? "Validando..." : "Aplicar cupom"}
             </button>
 
-          <div className={styles.couponcontainer}>           
-            
-
-          </div>
-
           {couponError && (
             <p className={styles.error} role="alert">
               {couponError}

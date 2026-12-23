@@ -10,6 +10,7 @@ import NewPassword from './components/NewPassword.tsx'
 import MensagemPendente from './components/subcomponents/MensagemPendente.tsx'
 import MensagemSucesso from './components/subcomponents/MensagemSucesso.tsx'
 import MensagemFalha from './components/subcomponents/MensagemFalha.tsx'
+import FormRenovacaoSessoes from './components/FormRenovacaoSessoes.tsx'
 
 function App() {  
 
@@ -25,6 +26,7 @@ function App() {
        <Route path='/login' element={<Login/>}/>
        <Route path='/recoverypassword' element={<Recovery/>}/>
        <Route path='/newpassword' element={<NewPassword/>}/>
+       <Route path='/renew-confirmation' element={<FormRenovacaoSessoes/>}/>
        <Route path='/painel' element={<Main/>} />
        <Route path='/pagamento/erro' element={<MensagemFalha/>}/>
        <Route path='/pagamento/pendente' element={<MensagemPendente/>}/>
