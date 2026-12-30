@@ -23,7 +23,8 @@ function FormDados() {
   const [text, setText] = useState('');
   const limit = 15;
 
-  const[formpayment, setFormpayment] = useState(false);  
+  const [formDados, setFormDados] = useState(true);
+  const [formpayment, setFormpayment] = useState(false);
 
   const [informationId, setInformationId] =
   useState<string | null>(null);  
@@ -215,7 +216,7 @@ const handleSubmit = async (e) => {
     }
 
     setInformationId(result.id);
-
+    setFormDados(false);
     setFormpayment(true);
 
     console.log("Cadastro realizado:", result);
@@ -234,6 +235,8 @@ const handleSubmit = async (e) => {
   }
 };
   return(
+    <>
+    {formDados && (
     <>
     <main className={styles.consult}>
        <header className={styles.consultheader}>
@@ -481,8 +484,9 @@ const handleSubmit = async (e) => {
           Estou com dificuldades para realizar o cadastro
      </Link>  
   </div>
-
 </form>
+    </>
+    )}
    {formpayment && informationId && (
       <FormPagamento
         informationId={informationId}       
